@@ -1,0 +1,47 @@
+<div class="chatbot-container">
+  <div class="chat-header">
+    <h2>Jewellery Virtual Try-On</h2>
+  </div>
+  
+  <div class="chat-messages">
+    @for (message of messages; track $index) {
+      <div class="message" [ngClass]="message.type">
+        
+        @if (message.type === 'jewellery') {
+          <div class="jewellery-option">
+            <img [src]="message.imageUrl" alt="Jewellery option">
+            <button (click)="selectJewellery(message.id!)">Select This</button>
+          </div>
+        } @else if (message.type === 'result') {
+          <div class="result-image">
+            <p>{{message.content}}</p>
+            <img [src]="'data:image/jpeg;base64,' + message.imageData" alt="Result">
+          </div>
+        } @else {
+          <p>{{message.content}}</p>
+        }
+      </div>
+    }
+  </div>
+  
+  <div class="chat-input">
+    @if (state === 'uploading' && !photoUploaded) {
+      <div class="file-upload">
+        <input type="file" (change)="onFileSelected($event)" accept="image/*">
+        <button (click)="uploadPhoto()" [disabled]="!selectedFile">Upload Photo</button>
+      </div>
+    } @else if (state === 'attire_selection') {
+      <div class="attire-selection">
+        <p>Would you like to see the final image in a different attire?</p>
+        <button (click)="selectAttire('saree')">Saree</button>
+        <button (click)="selectAttire('business_formal')">Business Formal</button>
+        <button (click)="selectAttire('business_casual')">Business Casual</button>
+      </div>
+    } @else if (state === 'initial') {
+      <div class="text-input">
+        <input [(ngModel)]="currentInput" (keyup.enter)="sendTextMessage()" placeholder="Type a message...">
+        <button (click)="sendTextMessage()">Send</button>
+      </div>
+    }
+  </div>
+</div>

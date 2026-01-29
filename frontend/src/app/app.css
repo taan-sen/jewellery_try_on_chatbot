@@ -1,0 +1,120 @@
+.chatbot-container {
+  max-width: 600px;
+  margin: 0 auto;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: Arial, sans-serif;
+}
+
+.chat-header {
+  background: #2196F3;
+  color: white;
+  padding: 1rem;
+  text-align: center;
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem;
+  background: #f5f5f5;
+}
+
+.message {
+  margin: 1rem 0;
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+  max-width: 80%;
+}
+
+.message.user {
+  background: #2196F3;
+  color: white;
+  margin-left: auto;
+}
+
+.message.bot {
+  background: white;
+  border: 1px solid #ddd;
+}
+
+.message.jewellery {
+  background: white;
+  border: 1px solid #ddd;
+  text-align: center;
+}
+
+.message.result {
+  background: #e8f5e8;
+  border: 1px solid #4caf50;
+}
+
+.jewellery-option img {
+  max-width: 200px;
+  height: auto;
+  display: block;
+  margin: 0.5rem auto;
+}
+
+.jewellery-option button {
+  background: #4caf50;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.result-image img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 5px;
+}
+
+.chat-input {
+  padding: 1rem;
+  background: white;
+  border-top: 1px solid #ddd;
+}
+
+.text-input {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.text-input input {
+  flex: 1;
+  padding: 0.5rem;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+}
+
+.text-input button {
+  background: #2196F3;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.file-upload {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.file-upload button {
+  background: #ff9800;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.file-upload button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
