@@ -2,27 +2,33 @@
 
 ## Quick Start with Docker
 
-1. **Build the Docker image:**
+1. **Setup environment file:**
+   ```bash
+   cp backend/.env.example backend/.env
+   ```
+   Edit `backend/.env` and replace `YOUR_API_KEY_HERE` with your actual API key.
+
+2. **Build the Docker image:**
    ```bash
    docker build -t jewellery-chatbot .
    ```
 
-2. **Run the container:**
+3. **Run the container:**
    ```bash
    docker run -p 8000:8000 jewellery-chatbot
    ```
 
-3. **Backend will be available at:** `http://localhost:8000`
+4. **Backend will be available at:** `http://localhost:8000`
 
 ## Configuration
 
+- **API Key:** Replace `YOUR_API_KEY_HERE` in `backend/.env` with your VTO API key
 - **Jewellery Links:** Edit `jewellery_images/jewellery_links.txt` to add your jewellery image URLs
-- **Environment Variables:** Modify `backend/.env` for API keys and prompts
+- **Prompts:** Modify the `PROMPT_*` variables in `backend/.env` to customize VTO prompts
 
 ## API Endpoints
 
 - **WebSocket:** `ws://localhost:8000/webhook`
-- **Static Files:** `http://localhost:8000/uploads/`
 
 ## Frontend
 

@@ -14,9 +14,6 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY backend/ ./backend/
 COPY jewellery_images/ ./jewellery_images/
 
-# Create uploads directory
-RUN mkdir -p uploads
-
 # Expose port
 EXPOSE 8000
 

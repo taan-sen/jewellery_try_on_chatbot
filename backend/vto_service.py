@@ -1,7 +1,6 @@
 import os
 import requests
 import redis
-import shutil
 import json
 from dotenv import load_dotenv
 from typing import Optional
@@ -13,17 +12,6 @@ class JewelleryVTO:
         self.api_url = os.getenv('API_URL')
         self.api_key = os.getenv('API_KEY')
         self.redis_client = redis.from_url(os.getenv('REDIS_URL'))
-        # Create uploads directory for local serving
-        self.uploads_dir = "uploads"
-        os.makedirs(self.uploads_dir, exist_ok=True)
-    
-    def serve_local_file(self, file_path: str) -> str:
-        """Copy file to uploads directory and return local URL"""
-        filename = f"img_{hash(file_path)}_{os.path.basename(file_path)}"
-        local_path = os.path.join(self.uploads_dir, filename)
-        shutil.copy2(file_path, local_path)
-        # Return localhost URL - adjust port if needed
-        return f"http://localhost:8000/uploads/{filename}"
     
     def upload_to_freeimage(self, file_path: str) -> str:
         """Upload image to freeimage.host and return public URL"""

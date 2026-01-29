@@ -4,7 +4,6 @@ import base64
 import tempfile
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.staticfiles import StaticFiles
 from dotenv import load_dotenv
 from vto_service import JewelleryVTO
 import redis
@@ -12,12 +11,6 @@ import redis
 load_dotenv()
 
 app = FastAPI()
-
-# Create uploads directory
-os.makedirs("uploads", exist_ok=True)
-
-# Mount static files for image serving
-app.mount("/uploads", StaticFiles(directory="uploads"), name="uploads")
 
 # Add CORS middleware
 app.add_middleware(
